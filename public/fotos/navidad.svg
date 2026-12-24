@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420">
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#293f32"/><stop offset="1" stop-color="#111d18"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#f2d18a" stop-opacity=".85"/><stop offset="1" stop-color="#f2d18a" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="720" height="420" rx="26" fill="url(#bg)"/>
+  <circle cx="360" cy="114" r="95" fill="url(#glow)"/>
+  <path d="M360 92 254 234h56l-76 95h252l-76-95h56z" fill="#527e55"/>
+  <path d="m360 137-70 98h40l-61 75h182l-61-75h40z" fill="#315f45"/>
+  <rect x="343" y="302" width="34" height="46" rx="5" fill="#9d6841"/>
+  <path d="m360 76 8 18 20 2-15 13 5 20-18-10-18 10 5-20-15-13 20-2z" fill="#f3d37e"/>
+  <g fill="#f2d18a">
+    <circle cx="314" cy="230" r="6"/><circle cx="391" cy="250" r="7"/><circle cx="342" cy="282" r="6"/>
+    <circle cx="375" cy="192" r="5"/><circle cx="292" cy="273" r="5"/><circle cx="415" cy="290" r="5"/>
+  </g>
+  <g fill="#fff" opacity=".8"><circle cx="159" cy="87" r="3"/><circle cx="539" cy="121" r="4"/><circle cx="489" cy="71" r="2"/><circle cx="203" cy="167" r="2"/></g>
+  <text x="360" y="385" text-anchor="middle" fill="#e6d9bb" font-family="sans-serif" font-size="18" letter-spacing="4">FELIZ NAVIDAD</text>
+</svg>

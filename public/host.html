@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b192c">
+  <title>Navidad en familia · Pantalla grande</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="host-page">
+  <div class="holiday-lights" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <header class="topbar">
+    <a class="brand" href="/host"><span class="brand-mark">✦</span> Noche de Navidad</a>
+    <span class="live-pill"><i></i> EN VIVO</span>
+  </header>
+  <main class="host-layout">
+    <section class="main-stage">
+      <div class="stage-head">
+        <div>
+          <p class="eyebrow" id="phase-label">LA FIESTA EMPIEZA ACÁ</p>
+          <h1 id="stage-title">¡Que empiece la Navidad!</h1>
+        </div>
+        <div class="round-chip" id="round-chip">SALA ABIERTA</div>
+      </div>
+      <div class="stage-content" id="stage-content">
+        <div class="welcome-layout">
+          <div class="welcome-copy">
+            <p class="lead">Escaneá el QR, sumate desde el celular y preparate para jugar en familia.</p>
+            <div class="join-address"><span>Entrá desde tu celular</span><strong id="join-url"></strong></div>
+          </div>
+          <div class="qr-card"><img src="/qr.svg" alt="Código QR para entrar al juego"><span>APUNTÁ LA CÁMARA PARA JUGAR</span></div>
+        </div>
+      </div>
+      <div class="host-controls">
+        <div class="control-hint" id="control-hint">Esperando a que se sumen los jugadores…</div>
+        <div class="audio-controls" aria-label="Controles de audio">
+          <div class="audio-main-controls">
+            <button class="button button-audio" id="host-audio-toggle" type="button" aria-pressed="false">🔊 Activar sonido</button>
+            <button class="button button-secondary" id="music-toggle" type="button" aria-pressed="false">🎵 Música de fondo: apagada</button>
+          </div>
+          <div class="manual-sounds">
+            <span>EFECTOS</span>
+            <button class="sound-effect-button" id="manual-roll" type="button" disabled>🥁 Redoble</button>
+            <button class="sound-effect-button" id="manual-fanfare" type="button" disabled>🎺 Fanfarria</button>
+            <button class="sound-effect-button" id="manual-buzzer" type="button" disabled>🚨 Chicharra</button>
+          </div>
+        </div>
+        <div class="button-row">
+          <button class="button button-secondary" id="show-results" type="button" disabled>Mostrar resultados</button>
+          <button class="button button-primary" id="next-step" type="button">Empezar juego <span>→</span></button>
+          <button class="button button-gold" id="draw-bingo" type="button" hidden>🎱 Sacar bolilla</button>
+          <button class="button button-secondary" id="show-ranking" type="button">🏆 Mostrar Ranking</button>
+          <button class="button button-reset" id="reset-game" type="button">Reiniciar partida</button>
+        </div>
+      </div>
+    </section>
+    <aside class="side-panel">
+      <section class="panel-card players-card">
+        <div class="panel-heading"><div><p class="eyebrow">LA MESA</p><h2>Jugadores <span id="player-count">0</span></h2></div><span class="online-dot"></span></div>
+        <ol class="player-list" id="player-list"><li class="empty-state">Todavía no se sumó nadie.</li></ol>
+      </section>
+      <section class="panel-card ranking-card">
+        <div class="panel-heading"><div><p class="eyebrow">PUNTAJE</p><h2>Ranking</h2></div><span class="trophy">🏆</span></div>
+        <ol class="ranking-list" id="ranking-list"><li class="empty-state">El ranking aparece al jugar.</li></ol>
+      </section>
+      <section class="panel-card called-card" id="called-card" hidden>
+        <div class="panel-heading"><div><p class="eyebrow">BINGO</p><h2>Bolillas</h2></div><strong id="called-count">0</strong></div>
+        <div id="called-items" class="called-items"></div>
+      </section>
+    </aside>
+  </main>
+  <div class="celebration" id="celebration" hidden><div class="celebration-card"><div class="confetti">🎉 ✨ 🎄 ✨ 🎉</div><p class="eyebrow">¡TENEMOS BINGO!</p><h2 id="winner-name"></h2><p>¡Un aplauso para el ganador!</p><button class="button button-primary" id="close-celebration" type="button">¡Qué grande!</button></div></div>
+  <div class="toast" id="host-toast" role="status" aria-live="polite"></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="/audio.js"></script>
+  <script src="/host.js"></script>
+</body>
+</html>

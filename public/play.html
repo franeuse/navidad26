@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#0b192c">
+  <title>Jugá · Noche de Navidad</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="play-page">
+  <div class="holiday-lights" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <header class="topbar">
+    <a class="brand" href="/play"><span class="brand-mark">✦</span> Noche de Navidad</a>
+    <div class="player-header-controls">
+      <button class="player-audio-toggle" id="player-audio-toggle" type="button" aria-label="Activar sonido y vibración opcional" title="Sonido y vibración del celular" aria-pressed="false">🔇 Off</button>
+      <span class="player-score" id="player-score" hidden>0 pts</span>
+    </div>
+  </header>
+  <main class="player-main" id="player-main">
+    <section class="join-card" id="join-card">
+      <div class="join-sparkle">🎄</div>
+      <p class="eyebrow">NOCHE DE NAVIDAD</p>
+      <h1>¡Sumate al juego!</h1>
+      <p class="muted">Elegí cómo te llamamos y preparate para jugar en familia.</p>
+      <form id="join-form">
+        <label for="player-name">Tu nombre</label>
+        <input id="player-name" name="name" maxlength="24" autocomplete="given-name" placeholder="Por ejemplo, Cami" required>
+        <fieldset class="avatar-picker">
+          <legend>Elegí tu avatar</legend>
+          <div class="avatar-grid" id="avatar-grid"></div>
+        </fieldset>
+        <button class="button button-primary button-wide" type="submit">Entrar a la fiesta <span>→</span></button>
+      </form>
+      <p class="form-error" id="join-error" role="alert"></p>
+    </section>
+    <section class="waiting-card" id="waiting-card" hidden>
+      <div class="waiting-icon" id="welcome-avatar">✨</div><p class="eyebrow">¡HOLA, <span id="welcome-name"></span>!</p>
+      <h1>Ya estás en la fiesta</h1><p class="muted">Mirá la pantalla grande. ¡El juego empieza enseguida!</p>
+      <div class="waiting-players"><span class="online-dot"></span><strong id="waiting-count">0</strong> jugando ahora</div>
+    </section>
+    <section class="game-view" id="game-view" hidden></section>
+  </main>
+  <div class="toast player-toast" id="player-toast" role="status" aria-live="polite"></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="/audio.js"></script>
+  <script src="/play.js"></script>
+</body>
+</html>
